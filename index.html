@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Aayush Neupane — Portfolio</title>
+
+    <!-- Minimal black & white theme -->
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #000000;
+            --muted: #6b6b6b;
+            --card-bg: #f7f7f7;
+            --radius: 10px;
+            --max: 1100px;
+            --gap: 24px;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--fg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.5;
+            padding: 32px;
+            display: flex;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: var(--max);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--gap);
+            margin-bottom: 32px;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .name {
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: 0.2px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        nav a {
+            color: var(--fg);
+            text-decoration: none;
+            margin-left: 16px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            text-decoration: underline
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            background: transparent;
+            border-radius: var(--radius);
+        }
+
+        .lead {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+        }
+
+        .lead+p {
+            color: var(--muted);
+            margin: 0 0 18px 0
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 1px solid var(--fg);
+            font-weight: 600;
+            font-size: 14px;
+            background: transparent;
+            color: var(--fg);
+        }
+
+        /* Quick facts */
+        .facts {
+            border: 1px solid #e6e6e6;
+            padding: 18px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            font-size: 14px;
+        }
+
+        .facts h4 {
+            margin: 0 0 8px 0;
+            font-size: 15px
+        }
+
+        .facts p {
+            margin: 6px 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        /* Grid sections */
+        section {
+            margin-bottom: 28px
+        }
+
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .panel {
+            border: 1px solid #e6e6e6;
+            padding: 18px;
+            border-radius: 12px;
+            background: var(--card-bg);
+        }
+
+        .panel h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px
+        }
+
+        .muted {
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        /* Skills list */
+        ul.skills {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        ul.skills li {
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid #dcdcdc;
+            font-size: 13px;
+            background: transparent;
+        }
+
+        /* Contact form */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        input,
+        textarea {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #dcdcdc;
+            font-size: 14px;
+            background: transparent;
+            color: var(--fg);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical
+        }
+
+        .row {
+            display: flex;
+            gap: 10px
+        }
+
+        .row input {
+            flex: 1
+        }
+
+        footer {
+            border-top: 1px solid #eee;
+            padding-top: 18px;
+            color: var(--muted);
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width:880px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding-bottom: 8px
+            }
+
+            nav {
+                display: none
+            }
+        }
+
+        /* Print */
+        @media print {
+            body {
+                padding: 0
+            }
+
+            header nav,
+            .btn {
+                display: none
+            }
+
+            .hero {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap" role="main">
+        <header>
+            <div class="brand" aria-label="brand">
+                <div class="name">Aayush Neupane</div>
+                <div class="subtitle">Software Developer — Full-stack • Cloud • Automation</div>
+            </div>
+
+            <nav aria-label="main navigation">
+                <a href="#projects">Projects</a>
+                <a href="#skills">Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </header>
+
+        <section class="hero" aria-labelledby="intro">
+            <div class="card">
+                <h1 id="intro" class="lead">Hi — I build reliable apps and cloud-backed tools.</h1>
+                <p class="muted">
+                    Pragmatic full-stack engineer focused on Kotlin (Jetpack Compose), React, Flask microservices, AWS
+                    integrations, and automation/scraping pipelines.
+                </p>
+
+                <div style="display:flex;gap:12px;flex-wrap:wrap">
+                    <a class="btn" href="https://github.com/githero007" target="_blank" rel="noopener">GitHub</a>
+                    <a class="btn" href="#contact">Contact</a>
+                    <a class="btn" id="downloadResume" href="#" title="Download plain resume">Download Resume</a>
+                </div>
+
+                <div style="margin-top:18px; color:var(--muted); font-size:14px;">
+                    <strong>Location:</strong> India · <strong>Primary stack:</strong> Kotlin, React, Flask ·
+                    <strong>Cloud:</strong> AWS (EC2, S3, IAM)
+                </div>
+            </div>
+
+            <aside class="facts" aria-labelledby="factsTitle">
+                <h4 id="factsTitle">Quick Facts</h4>
+                <p><strong>Internship Aggregator App</strong><br><span class="muted">Kotlin + Jetpack Compose; Flask
+                        microservices; scrapes 12 websites with Selenium & BeautifulSoup; caching & Postman tested
+                        APIs.</span></p>
+                <p><strong>Document Scanner Module</strong><br><span class="muted">React + Webcam + Cropper integration
+                        for Bahmni/OpenMRS — high-quality scans, PDF export.</span></p>
+                <p><strong>Hackathons</strong><br><span class="muted">Finalist at Code for Good (Hyderabad); led team to
+                        state-level in Smart India Hackathon (SIH).</span></p>
+            </aside>
+        </section>
+
+        <section id="projects" aria-labelledby="projectsTitle">
+            <div class="panel">
+                <h3 id="projectsTitle">Selected Projects</h3>
+                <div style="display:grid;gap:12px">
+                    <div>
+                        <strong>Internship Aggregator App</strong>
+                        <div class="muted">Kotlin (Jetpack Compose) frontend, Flask microservices backend. Scrapes 12
+                            websites using Selenium & BeautifulSoup; caching and search features; Postman-tested APIs.
+                        </div>
+                    </div>
+
+                    <div>
+                        <strong>Document Scanner / Capture Module</strong>
+                        <div class="muted">Integrated webcam capture & CropperJS into Bahmni (OpenMRS). Produces
+                            optimized, high-quality images and PDF exports; attention to file-size vs clarity (80–85%).
+                        </div>
+                    </div>
+
+                    <div>
+                        <strong>Portfolio Website</strong>
+                        <div class="muted">Responsive HTML/CSS/JS site (minimal B/W theme). Focus on clarity, fast load,
+                            and printability.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" aria-labelledby="skillsTitle">
+            <div class="panel">
+                <h3 id="skillsTitle">Skills</h3>
+                <ul class="skills" aria-hidden="false">
+                    <li>Kotlin (Jetpack Compose)</li>
+                    <li>Jetpack MVVM, Coroutines</li>
+                    <li>React, AngularJS 1.x</li>
+                    <li>Flask • REST APIs</li>
+                    <li>Selenium • BeautifulSoup</li>
+                    <li>AWS (EC2, S3, IAM)</li>
+                    <li>Docker • Postman</li>
+                    <li>MongoDB • MySQL</li>
+                    <li>jsPDF • CropperJS</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="experience" aria-labelledby="expTitle">
+            <div class="grid">
+                <div class="panel">
+                    <h3 id="expTitle">Experience & Contributions</h3>
+                    <p class="muted">
+                        Open-source contributions to Bahmni (OpenMRS) frontend — implemented a reusable document
+                        scanning directive integrated with existing upload services. Built and maintained scraping and
+                        microservice pipelines for real-world data aggregation.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <h3>Education & Hackathons</h3>
+                    <p class="muted">
+                        Finalist at Code for Good Hackathon (Hyderabad). Led team to state-level representation in Smart
+                        India Hackathon (SIH). Scholarship / awards and other campus leadership experiences can be added
+                        here.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contactTitle">
+            <div class="panel" style="display:flex;gap:18px;flex-direction:column">
+                <h3 id="contactTitle">Contact</h3>
+
+                <form id="contactForm" aria-label="contact form">
+                    <div class="row">
+                        <input id="name" type="text" placeholder="Your name" required />
+                        <input id="email" type="email" placeholder="Your email" required />
+                    </div>
+                    <textarea id="message" placeholder="Message" required></textarea>
+                    <div style="display:flex;gap:10px">
+                        <button type="submit" class="btn">Send</button>
+                        <a class="btn" href="mailto:your-email@example.com?subject=Hello%20Aayush" id="mailto">Email
+                            directly</a>
+                    </div>
+                    <div id="note" class="muted" style="margin-top:10px;font-size:13px">This demo form does not actually
+                        send messages. Use the Email link or replace the handler in the JS to integrate a backend.</div>
+                </form>
+
+            </div>
+        </section>
+
+        <footer>
+            <div>© 2025 Aayush Neupane</div>
+            <div>
+                <a href="https://github.com/githero007" target="_blank" rel="noopener"
+                    style="color:inherit;text-decoration:none">GitHub</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Minimal JS: form stub + resume download -->
+    <script>
+        (function () {
+            // Simple client-side resume text generator (download as .txt)
+            const resumeText = [
+                "Aayush Neupane",
+                "Software Developer — Full-stack • Cloud • Automation",
+                "",
+                "Contact: [your-email@example.com] • GitHub: https://github.com/githero007",
+                "",
+                "Summary:",
+                "Pragmatic full-stack engineer focused on Kotlin (Jetpack Compose), React, Flask microservices, AWS integrations, and automation/scraping pipelines.",
+                "",
+                "Skills:",
+                "- Kotlin (Jetpack Compose), MVVM, Coroutines",
+                "- React, AngularJS 1.x",
+                "- Flask, REST APIs",
+                "- Selenium, BeautifulSoup",
+                "- AWS: EC2, S3, IAM",
+                "- Docker, Postman, MongoDB, MySQL",
+                "",
+                "Selected Projects:",
+                "1) Internship Aggregator App — Kotlin + Jetpack Compose frontend; Flask microservices; scrapes 12 sites using Selenium & BeautifulSoup; caching.",
+                "2) Document Scanner Module — React + Webcam + Cropper integration for Bahmni/OpenMRS. Optimized high-quality scans and PDF export.",
+                "3) Portfolio Website — Minimal black & white responsive site (this page).",
+                "",
+                "Hackathons & Awards:",
+                "- Finalist: Code for Good Hackathon (Hyderabad)",
+                "- Led team to state-level representation in Smart India Hackathon (SIH)",
+                "",
+                "Notes: Replace placeholders (email, phone) before sharing publicly."
+            ].join("\\n");
+
+            function downloadResume() {
+                const blob = new Blob([resumeText], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Aayush_Neupane_Resume.txt';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            }
+
+            document.getElementById('downloadResume').addEventListener('click', function (e) {
+                e.preventDefault();
+                downloadResume();
+            });
+
+            // Basic contact form handler (client-only)
+            document.getElementById('contactForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const message = document.getElementById('message').value.trim();
+                if (!name || !email || !message) {
+                    alert('Please fill all fields.');
+                    return;
+                }
+                // For demo: open mailto fallback with prefilled content
+                const subject = encodeURIComponent('Portfolio contact from ' + name);
+                const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + message);
+                window.location.href = 'mailto:your-email@example.com?subject=' + subject + '&body=' + body;
+            });
+        })();
+    </script>
+</body>
+
+</html>
